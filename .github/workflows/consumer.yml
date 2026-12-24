@@ -1,0 +1,16 @@
+name: Tagged binary consumer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: PVPatching
+          persist-credentials: false
+      - run: bash verify-consumer.sh
+        working-directory: PVPatching
