@@ -178,7 +178,7 @@ public struct PatchCreator: Sendable {
 
     private func createIPS(original: Data, modified: Data, isIPS32: Bool) throws -> Data {
         var patch = Data(Array("PATCH".utf8))
-        let maxOffset = isIPS32 ? 0xFFFF_FFFF : 0xFF_FFFF
+        let maxOffset = isIPS32 ? Int(clamping: UInt32.max) : 0xFF_FFFF
         // Only encode bytes that exist in the modified ROM. Shrinks are represented
         // by the optional truncation trailer after EOF (classic IPS) rather than
         // writing zero-padding records past the new end.
