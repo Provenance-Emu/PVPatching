@@ -311,7 +311,9 @@ public actor PatchApplier {
         while !FileManager.default.fileExists(atPath: probe.path), probe.pathComponents.count > 1 {
             probe.deleteLastPathComponent()
         }
-#if os(tvOS) || os(watchOS)
+#if os(tvOS) || os(watchOS) || os(macOS)
+        // On macOS the important-usage estimate can report zero for background
+        // processes. Use actual free bytes and retain the same safety margin.
         guard let capacity = try? probe.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity else {
             return nil
         }
